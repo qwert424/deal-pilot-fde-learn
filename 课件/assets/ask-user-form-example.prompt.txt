@@ -1,0 +1,21 @@
+Built-in image_gen; original generation prompt:
+
+Use case: scientific-educational / ui-mockup. Create a polished Chinese courseware illustration, landscape 16:10, white background, restrained blue/teal/amber palette, crisp Chinese characters, generous spacing, flat vector-like style. No overall title, no watermark, no paragraphs. This illustration pairs with a real JSON code block in a lesson, so DO NOT render a long JSON listing. Visually explain how a form configuration becomes a user-facing card and how named values return.
+
+Three columns LEFT TO RIGHT:
+Left: a compact configuration panel labeled "fields", containing three clearly separated colored rows with only these short labels:
+blue row: "customer_name" and "text"
+teal row: "requirements" and "textarea"
+amber row: "product" and "single_select"
+At bottom a small chip labeled "submit_label".
+Center: a large clean illustrative Feishu-style chat card (not an exact product screenshot), rounded white card with subtle shadow. Small gray top status "等待你填写表单", divider, content "补充客户需求". Below show three input widgets matching row colors:
+label "客户名称（必填）", single-line input filled "某某科技";
+label "需求说明（必填）", a taller multiline box filled with the two short lines "企业知识助手" and "支持内部问答";
+label "产品类型（必填）", closed dropdown showing "推理一体机", tiny down chevron.
+At bottom one blue action button "确认需求".
+Use fine noncrossing colored arrows from the left three config rows to the corresponding input widgets, and from submit_label to the action button.
+Right: after a short right arrow from the button, a compact returned-data panel labeled "answer.values". It contains the three keys matching the left exactly, each paired with a small value chip:
+"customer_name" → "某某科技"
+"requirements" → "企业知识助手…"
+"product" → "inference"
+Make it visually clear that the option display name "推理一体机" corresponds to the returned stable identifier "inference". Use a small amber dotted mapping line or matching amber tags between them. This is a form example, NOT the top-level single_select interaction, so do not include a custom-text override option. Do not add approval buttons. No browser chrome, no chat conversation clutter, no long annotations. All text spelled exactly.

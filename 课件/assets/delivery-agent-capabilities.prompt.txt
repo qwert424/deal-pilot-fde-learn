@@ -1,0 +1,16 @@
+Use case: infographic-diagram.
+Create one very simple, polished Chinese courseware diagram on a pure white background, landscape 3:2 composition. No overall title, no subtitle, no watermark. Flat clean vector-like illustration, generous whitespace, thin precise connectors, readable Chinese sans-serif text, restrained teal/blue/orange/purple accents. Explain an artifact generation Agent by shapes and connections, not prose.
+
+Exactly five main visual groups:
+1. Left: a small document/input icon group labeled “已有业务材料”, pointing right into the central Agent.
+2. Center: the largest rounded teal card labeled “delivery_agent”, with four small pictograms (document creation, pencil edit, magnifier check, package delivery) and the short label “生成 · 修改 · 检查 · 交付”.
+3. Above the Agent: a small stack of blue instruction-book cards labeled “Skills”. One front card says “销售报价”; a second outline card with a plus icon says “可扩展”. Connect this group downward to the Agent, with the small connector label “读取”.
+4. Below the Agent: a compact orange tool card labeled “Deploy” with a cloud-upload icon. A downward arrow from Agent to tool labeled “部署产物”, and a separate upward returning arrow labeled “返回链接”. Make directions unambiguous; no crossed lines.
+5. Right: a purple-accent structured result card labeled “DeliveryResponse”, connected by a single rightward arrow from Agent. Show aligned short rows with exact field names and a few labels:
+“status” followed below or beside by three small chips “completed”, “partial”, “blocked”
+“answer” with “结果说明”
+“artifacts” with a tiny file icon and “路径 · 链接 · 版本”
+“gaps” with an amber missing-piece icon and “信息缺口”
+Use a small pair of braces { } in this card to visually suggest structured data, not a verbose JSON code listing.
+
+At the bottom edge, a light gray boundary strip with two simple crossed-out pictograms (invented data and a question/workflow action) and exactly two short labels: “不编造业务信息” and “不询问、不发起流程”. This describes the central Agent's boundaries. Do not draw any user-questioning or workflow tools as connected capabilities. No database, no extra nodes, no technical installation details, no long paragraphs. All text must be crisp, accurate and well spaced. This is one compact explanatory image, not a dashboard or poster.

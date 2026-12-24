@@ -1,0 +1,25 @@
+生成方式：内置 imagegen。
+
+Use case: infographic-diagram
+Asset type: one Chinese AI course illustration, landscape 16:9, high resolution.
+Create a clean professional diagram of a memory middleware's five responsibilities. White background, navy typography, pastel blue / violet / teal / amber, simple flat icons, rounded panels, subtle shadows, ample whitespace. No overall title, no subtitle, no paragraphs. Use only short necessary Chinese labels, large and crisp. Explain through grouping, arrows and message bubbles.
+
+Composition: upper half shows injection into the business Agent; lower half shows the end-of-turn save and conditional context trimming. A very light rounded enclosing frame groups the middleware operations, with small corner label “记忆中间件”. Five small numbered badges 1–5 mark the five responsibilities.
+
+UPPER HALF:
+Left side three stacked compact input cards:
+1 “系统提示词” with page icon and a small speech bubble “你拥有记忆系统”.
+2 “记忆工具” with toolbox / magnifier icon, short secondary label “按需读取”.
+3 “分层记忆总索引” with directory tree icon and three tiny colored folder nodes without extra text.
+Each of these three cards has its OWN arrow pointing into a central prominent robot / processing node labeled “Agent”. The cards are parallel inputs, NOT sequential steps.
+Immediately right of Agent show a conversation panel labeled “上下文”, with three stacked GROUPS of chat bubbles: upper two groups blue-gray labeled “旧轮次”, bottom group teal labeled “最新一轮”. Each group contains multiple small chat bubbles with abstract short lines, no prose. Connect Agent and context simply.
+
+LOWER HALF:
+From Agent draw a clear downward arrow labeled “每轮结束” into node 4 “保存记忆”. Inside or under this node show two compact icons: archive cylinder labeled “原始消息归档”, and layered folders labeled “分层记忆更新”. These represent saving independently of threshold. Do not make saving depend on token threshold.
+From save node move right into a diamond or rounded decision node labeled “上下文 Token ≥ 阈值”.
+A small downward branch marked “否” leads to a small pill “保持上下文”.
+The rightward branch marked “是” leads to node 5 “上下文裁剪”; on this arrow a small label “等待记忆保存完成”.
+Inside the final trimming panel show the after state as exactly TWO stacked items: ONE small gray dashed message box labeled “占位消息” on top, and a larger teal outlined GROUP labeled “最新一轮” below containing multiple chat bubbles. Short tiny caption under the gray box “替换全部旧轮次”, under the teal group “完整保留”.
+The upper conversation panel and lower final panel must align vertically, to visually compare BEFORE and AFTER, keeping latest round the same teal color. Use a subtle visual compression arrow from old bubble groups toward the one placeholder if space allows, without crossing other arrows.
+
+Semantic requirements: all three memory resources are injected into the Agent; saving runs after EVERY conversation turn; trimming only when current context token count reaches threshold, not cumulative billing; await memory save before trimming; ALL old rounds become ONE placeholder, latest complete round stays. Do not depict summarization, deleting persistent memories, or retaining multiple recent rounds. No long explanatory text, no code, no APIs, no extra services, no watermark. Arrowheads and branch directions must be unambiguous, no overlapping text.

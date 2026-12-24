@@ -1,0 +1,17 @@
+Use case: infographic-diagram
+Asset type: Chinese AI engineering course illustration.
+Create one polished landscape diagram with three stacked horizontal architectural layers, top to bottom application, gateway, model provider. White background, flat clean technical editorial illustration, crisp Chinese typography, soft colored containers, clear symbolic icons and very short labels. No overall title, no paragraphs, no watermark. About 3:2 aspect ratio, spacious and legible.
+
+Top layer largest, blue tint, left label "应用层". Inside four visual groups:
+1. A larger nested group labeled "提示词与上下文优化", containing a document with redundant lines removed labeled "精简去重", a scissors cutting old chat bubbles labeled "记忆裁剪", and compact outgoing speech bubble labeled "控制输出". These three clearly belong within the same group.
+2. Reusable tool result in a small cache cylinder with loop arrow, label "工具结果缓存".
+3. Resource drawers with only a few selected cards being loaded, label "资源按需加载", tiny short labels "工具 · Skill · 知识 · 记忆".
+4. A branching tool selector with one correct highlighted route and faded wrong routes, label "优化工具边界", small label "减少误调用".
+
+Middle layer light teal, left label "网关层". Two groups:
+1. Cache cylinder with direct return loop, label "响应缓存", short labels "精确匹配" and "语义匹配".
+2. Shield and bounded token gauge, label "Token 配额兜底", nested organization icons or progressively scoped circles labeled "整体", "租户", "团队", "用户".
+A slim downward connecting arrow at the left between layers shows request direction without implying every cache hit reaches lower layer.
+
+Bottom layer light purple, left label "模型服务商". Show two aligned token sequences: identical prefix blocks in same color and changing suffix blocks in different colors. Bracket under repeated prefix labeled "稳定前缀", suffix label "动态内容". Point repeated prefix into a processor/cache icon labeled "Prompt 缓存". Communicate reuse of input computation, not replay of answers.
+Use exact Chinese labels given, no added text, no numeric savings, no pricing, no brand logos. Images and spatial grouping carry the explanation; do not turn this into a text table.

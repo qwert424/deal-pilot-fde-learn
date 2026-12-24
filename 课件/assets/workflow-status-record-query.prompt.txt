@@ -1,0 +1,20 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: concise Chinese programming course illustration about workflow status recording and querying, landscape 16:9.
+Create a clean flat vector-style technical educational diagram, pure white background, blue rounded shapes, teal accents, one orange waiting status, large readable labels and generous whitespace. No overall title. Keep this SIMPLER than a detailed architecture diagram. Focus on one continuous left-to-right information flow: business code records status -> shared persistent Store grouped by thread -> a caller reads saved complete status text.
+
+Layout in three main zones:
+
+LEFT (~32% width): two small stacked source boxes labeled "通用执行层" and "具体工作流". Under the first, only concise event labels "启动 · 完成 · 异常"; under the second, "等待审核 · 审核结果". Merge their arrows into ONE rounded blue function box with exact single-line identifier "record_workflow_status". This represents explicit recording calls by both layers, NOT automatically observing every workflow node.
+Outgoing arrow from that function to the center Store with the short label "追加时间与内容". Place a small clock plus pen icon near the arrow. Show retaining previous entries, not replacing history with a single current status. No implementation-level read/modify/write details.
+
+CENTER (~34% width): a large outlined storage container labeled "共享 Store", with small namespace tag "shared_workflow".
+Inside it, a prominent key tag "thread_id" attached to a single document/timeline representing the saved full text for that thread. Timeline has four entries with tiny clock icons and short labels "启动", "等待审核", "审核通过", "完成"; each has a short neutral gray line suggesting message content. These are illustrative successive records of one successfully completed workflow, not mandatory states for all workflows. Show stacked entries visually accumulating from top to bottom, with a small plus symbol at the bottom. Use a compact field label "content". Do not draw four separate database objects; the entries belong to one full-text record.
+
+RIGHT (~30% width): a query function box with exact identifier "get_workflow_status". Above it, a small caller/magnifying-glass icon and a tag "thread_id" feed into this query box. The center Store connects with a rightward read arrow into the query box, labeled "按编号读取".
+Below the query function, a downward arrow to a document icon labeled "完整状态文本". Show a miniature vertical timeline in that output document, visually matching the saved entries, to make clear this returns full saved history, not just the latest status.
+Below that output use only one small secondary line "无记录 → None".
+Keep this query visually disconnected from any workflow execution graph: it reads saved status, does not run or resume anything.
+
+Allowed text only the labels specified. No source paths, no parameter definitions, no long descriptions, no title, no numbered steps, no watermark, no real-time monitor, no polling, no automatic event capture. English identifiers must be exact, readable and not wrapped. Keep function-name boxes wide enough. Arrows must be clean and noncrossing. The visual emphasis is on accumulating timestamped content per thread_id, then retrieving that whole content from the same shared Store.

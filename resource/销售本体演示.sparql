@@ -1,0 +1,76 @@
+PREFIX dp: <https://duyiedu.com/deal-pilot#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+INSERT DATA {
+  GRAPH dp:销售本体图 {
+    # 一、概念：首站项目一定是护航项目，反向关系不成立。
+    dp:客户 a owl:Class .
+    dp:人员 a owl:Class .
+    dp:项目 a owl:Class .
+
+    dp:护航项目 a owl:Class ;
+      rdfs:subClassOf dp:项目 ;
+      rdfs:comment "纳入公司重点交付保障机制的项目。首站项目自动纳入，其他项目也可被明确指定纳入；这不表示已验收。" .
+
+    dp:首站项目 a owl:Class ;
+      rdfs:subClassOf dp:护航项目 ;
+      rdfs:comment "某客户第一次正式生产部署本公司一体机的项目。首次咨询、借机或试点不构成首站。" .
+
+    # 二、关系：客户确认哪个项目是首次正式生产部署。
+    # 不根据“数据库里只查到一个项目”推断它是首站。
+    dp:拥有项目 a owl:ObjectProperty ;
+      rdfs:domain dp:客户 ;
+      rdfs:range dp:项目 .
+
+    dp:首次正式生产部署项目 a owl:ObjectProperty ;
+      rdfs:subPropertyOf dp:拥有项目 ;
+      rdfs:domain dp:客户 ;
+      rdfs:range dp:首站项目 ;
+      rdfs:comment "经业务确认的首次正式生产部署关系；range 用于类型推断，不是数据完整性校验。" .
+
+    # 三、项目角色：角色挂在项目上，同一个人可以兼任，但必须分别指定。
+    dp:销售负责人 a owl:ObjectProperty ;
+      rdfs:domain dp:项目 ;
+      rdfs:range dp:人员 .
+
+    dp:售前负责人 a owl:ObjectProperty ;
+      rdfs:domain dp:项目 ;
+      rdfs:range dp:人员 .
+
+    dp:交付牵头人 a owl:ObjectProperty ;
+      rdfs:domain dp:项目 ;
+      rdfs:range dp:人员 ;
+      rdfs:comment "在该项目中明确指定、负责组织实施和协调交付问题的人员。销售或售前负责人不自动获得此角色。" .
+
+    # 四、虚构业务记录。
+    dp:林悦 a dp:人员 .
+    dp:周衡 a dp:人员 .
+    dp:宋逸 a dp:人员 .
+
+    dp:北辰制造 a dp:客户 ;
+      dp:拥有项目 dp:北辰知识助手项目 ;
+      dp:首次正式生产部署项目 dp:北辰知识助手项目 .
+
+    # 显式记录经客户确认的首站类型，方便未开启推理的环境也能演示查询。
+    # 没有直接写“护航项目”，由类层级表达它属于护航范围。
+    dp:北辰知识助手项目 a dp:首站项目 ;
+      dp:销售负责人 dp:林悦 ;
+      dp:售前负责人 dp:周衡 ;
+      rdfs:comment "客户确认这是首次正式生产部署；交付牵头人尚未指定。" .
+
+    dp:南川设计 a dp:客户 ;
+      dp:拥有项目 dp:南川资料助手试点 .
+
+    dp:南川资料助手试点 a dp:项目 ;
+      rdfs:comment "首次借机试点，尚未进入正式生产；未提供是否被另外指定为护航项目的信息。" .
+
+    dp:东岳客服 a dp:客户 ;
+      dp:拥有项目 dp:东岳客服扩容项目 .
+
+    dp:东岳客服扩容项目 a dp:护航项目 ;
+      dp:交付牵头人 dp:宋逸 ;
+      rdfs:comment "客户已有正式生产部署，本次是扩容；交付部门明确指定该项目为护航项目。" .
+  }
+}

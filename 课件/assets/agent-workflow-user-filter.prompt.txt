@@ -1,0 +1,18 @@
+Use case: scientific-educational.
+Create a Chinese course infographic in landscape 16:9, high resolution, white background, clean flat illustrated icons, rounded blue/teal panels, restrained amber accents, large readable Chinese labels and exact English identifiers. No overall title, no watermark, no large paragraphs. Use arrows and nested groups to explain how users discover only related workflow IDs through a filtered list. This is NOT per-user storage and NOT detail access authorization.
+
+Two connected visual rows:
+TOP ROW (creation), short row label “启动时关联”:
+A document “完整工作流输入” with three small person icons “发起人 A”, “FDE B”, “主管 C” -> contract gear “get_related_open_ids”, subtitle “去重” -> ONE shared thread-record storage box labeled “工作流线程”, with subtle small label “shared_workflow”. Show three stacked compact record cards:
+“W01” / “related_users: A · B · C”
+“W02” / “related_users: B · C”
+“W03” / “related_users: D”
+These are illustrative workflow IDs. On W01 card include three minimal metadata labels “图名 · 标题 · 描述” and a clock “创建时间”. Make clear association data is in thread metadata: label “metadata” inside this storage box. Don't create one record per user; show a single shared record per workflow.
+
+BOTTOM ROW (query), short row label “查询时筛选”:
+Two parallel query lanes with distinctive user colors:
+person “用户 B” -> small Agent icon -> “list_workflows” box containing “当前认证 OpenID” (identity comes from context, not model parameters) -> filter/funnel “related_users 包含当前用户” -> B result list containing exactly “W02”, “W01” newest first.
+person “用户 D” -> small Agent icon -> same kind of list_workflows box/context -> same filter -> D result list containing exactly “W03”.
+Connect shared thread storage from top row to filters using subtle arrows so viewer sees query uses shared metadata, not separate user stores. A small shared caption by results “倒序 · 分页”.
+Avoid excessive duplicated long text: list_workflows and filter can be single shared visual component with clearly distinct B and D channels if it makes layout cleaner.
+At bottom a small neutral note, readable but subordinate: “列表仅返回关联流程；持有 ID 仍可查询详情”. Do not show padlocks, access-denied symbols, claims that unrelated users cannot access details, or separate per-user databases. No approval-history claims. All labels legible and sparse, matching a friendly technical teaching illustration.

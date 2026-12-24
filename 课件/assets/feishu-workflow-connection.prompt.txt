@@ -1,0 +1,13 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: Chinese programming course illustration, a single wide landscape image approximately 16:9.
+Create a clean, polished flat vector-style educational diagram on a pure white background. No overall title. Three clear parts laid out left to right: existing Feishu card capabilities, an unknown connection represented by a large question mark, and an existing LangGraph workflow with an interrupt. Use very little text, ample white space, crisp lines and large readable labels.
+
+LEFT (about 38% width): a softly outlined rounded group labeled "飞书". Inside, show a small application/server icon and a Feishu-style interactive message card, plus a user avatar and a pointer clicking one of its buttons. The card has a simple blue top band, two short neutral gray placeholder lines and two buttons labeled "同意" and "拒绝". A clear upper directional arrow from application to card represents sending, with short label "发送卡片". A clear lower return arrow from the clicked card back to the application represents listening to the choice, with short label "监听选择". Both operations must be visually legible. Use restrained blue accents.
+
+MIDDLE (about 20% width): a single large dark question mark "?" with a subtle pale amber circle behind it. Thin dashed connecting lines extend horizontally from the left group to the question mark and from the question mark to the right group, with small arrowheads indicating a possible bidirectional connection. These connections must look unresolved; do not draw an implemented integration component or provide a solution.
+
+RIGHT (about 38% width): a softly outlined rounded group labeled "LangGraph". Inside, show an actual compact directed workflow graph oriented vertically: a small start dot -> one blue rounded processing node -> one orange highlighted interrupt node with a pause symbol and the exact label "中断" -> a fork into two small pale blue processing nodes -> a merged end dot. Edges before the interrupt are solid and those following it are muted/dashed to communicate that execution is paused. Connect the middle dashed bridge at the height of the interrupt. Use the actual node-and-edge graph structure as the main visual, not a code window.
+
+Text allowed only: "飞书", "发送卡片", "监听选择", "同意", "拒绝", "?", "LangGraph", "中断". Do not add subtitles, explanatory paragraphs, legends, numbering, watermarks, or decorative background. Balanced proportions, consistent thin strokes, clean technical teaching illustration, minimal shadows.

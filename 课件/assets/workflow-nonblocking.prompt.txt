@@ -1,0 +1,21 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: Chinese programming course illustration, wide landscape 16:9, explaining asyncio background task scheduling for workflow execution and resumption.
+Create a polished minimal flat vector-style technical teaching diagram, white background, blue rounded nodes and arrows, teal for background work, a little orange for an interrupt. Match a clear blue-accented course illustration. NO overall title. Use two horizontal swimlanes with time progressing left to right. Essential idea: after preparation, run_workflow or resume_workflow schedules a background coroutine task via asyncio.create_task; the calling coroutine returns and continues its own subsequent work WITHOUT waiting for the LangGraph workflow to finish. Both lanes are coroutines, not OS threads. Do not imply the functions have no initial awaits.
+
+UPPER LANE label: "调用方协程".
+At left, a compact stacked pair of function-name pills, "run_workflow" and "resume_workflow", with tiny "或" between them to indicate alternatives, NOT sequential calls.
+Arrow into a small node labeled "完成准备".
+Arrow into a highlighted branching/scheduling node labeled EXACTLY "asyncio.create_task".
+The main blue arrow continues right from this scheduling node to a simple return marker labeled "返回", then onward through two blue activity blocks, with short label "继续后续逻辑". This upper path must visibly continue independently.
+Near the return arrow place ONLY two small concise lines: "run → thread_id" and "resume → None".
+No connection from the workflow result back into the upper lane.
+
+LOWER LANE label: "后台协程任务".
+A single downward curved spawning arrow leaves the asyncio.create_task node and enters the lower lane at a teal rounded task node labeled EXACTLY "_execute_workflow_run".
+This node points right to a generously sized pale teal frame labeled "LangGraph". Inside this frame, draw a small actual workflow of connected processing nodes moving left to right, with a small orange pause marker at one node. A short label under the mini graph reads "执行 / 恢复图". Put the tiny label "await runs.wait" above the arrow from the background task to the graph to show that the waiting belongs to the background task.
+The background lane extends farther to the right than the caller return marker, so it is obvious that graph execution outlasts the call. Do not draw arrows that imply the caller waits for this execution.
+Use one short emphasized annotation in the whitespace between lanes on the right: "不等待图执行完成".
+
+Layout rules: draw the upper and lower paths with generous separation. Ensure function identifiers are spelled correctly, complete, unbroken and readable. Exact labels only as specified, no long prose, no paragraphs, no parameters, no source paths, no titles, no numbered steps, no legends, no watermarks. The branching arrow and two simultaneous lanes should carry the meaning visually. Make all text comfortably large and avoid crowded boxes.

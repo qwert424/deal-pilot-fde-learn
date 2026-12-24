@@ -1,0 +1,18 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: Chinese programming course illustration showing shared identity ownership of a LangGraph workflow thread, wide landscape 16:9.
+Create one minimal, polished flat vector-style diagram on a white background, with generous whitespace, rounded blue outlines, blue and teal accents and one small orange interrupt node. Consistent with clean blue-accented technical course diagrams. NO overall title, NO comparison panel, NO problem demonstration. Explain visually that multiple participants' workflow operations use ONE shared service identity, and the workflow thread belongs to that identity.
+
+Composition left to right:
+LEFT, about 22% width: two friendly simple user avatar icons stacked vertically, labeled "用户 A" and "用户 B". They are separate participants. Each has a blue arrow pointing right, and these two arrows merge at a single junction.
+
+MIDDLE, about 28% width: the merged arrow enters a compact rounded rectangle labeled "工作流服务", containing a small service icon. An outgoing arrow labeled "统一使用" points into the shared identity area to the right. This indicates the service uses the shared identity on behalf of different participants. Do not depict users sharing a password, keys or credentials.
+
+RIGHT, about 48% width: a LARGE rounded pale-blue ownership container with a prominent group/user identity icon and the short top label "公共身份" plus exact monospaced identifier "shared_workflow" directly below it.
+INSIDE this ownership container, clearly nested with spacious margins, is a smaller rounded white or very pale teal container labeled "工作流线程", with a tiny ID ticket reading "thread_id". The thread container contains a compact directed graph of 4 rounded nodes with arrows, including one orange pause node, and the short label "LangGraph". This graph must clearly be INSIDE the thread, which must clearly be INSIDE the shared identity area. Ownership is explained by nesting, not paragraphs.
+The outgoing arrow from 工作流服务 enters the public identity boundary and visually leads to the nested workflow thread. Beneath this arrow, three small simple icons with concise labels "创建", "恢复", "查询" indicate the three operations all use this identity. Place these compactly with enough whitespace; do not make separate flows or duplicate the thread.
+All participant paths converge onto the SAME shared identity and SAME workflow thread. There must be only ONE shared_workflow identity and ONE workflow thread shown.
+
+Allowed text only: "用户 A", "用户 B", "工作流服务", "统一使用", "公共身份", "shared_workflow", "工作流线程", "thread_id", "LangGraph", "创建", "恢复", "查询".
+Do not add title, subtitle, explanatory sentences, function signatures, auth tokens, passwords, lock/unlock comparisons, permission guarantees, source paths, or watermarks. In particular do not imply all users are automatically authorized for all business actions; only illustrate the shared technical identity for accessing the thread. Emphasize nesting and converging arrows. Crisp readable Chinese, exact English spelling, visually balanced, restrained subtle fills and consistent stroke widths.

@@ -1,0 +1,37 @@
+Use case: infographic-diagram.
+Create one polished Chinese explanatory infographic for a video course Notebook, landscape 16:9, high resolution, crisp readable Chinese and filesystem names. No overall title. White background, soft rounded cards, restrained subtle shadows, clean navy connectors. Match a friendly professional course illustration aesthetic: blue for messages, violet for prompt, teal for scene memory, purple for user memory, amber for experience. Explain visually, not through paragraphs.
+
+Layout: left ~25% consists of three small vertically stacked input cards, middle ~20% a clearly visible Agent, right ~52% a large rounded enclosing sandbox box with a real directory tree inside. All three left cards connect with distinct arrows pointing INTO the central Agent, do not connect them in sequence.
+Left top: chat bubble stack icon, label “消息”, only two short examples “预算 36 万元” and “汇报先写结论”.
+Left middle: document/rules icon, label “提示词”, two compact labels “提取规则” and “维护约定”.
+Left bottom: toolbox icon, label “工具”, compact labels “文件读写” and “历史查询”. These are capabilities given to the Agent, not output artifacts and no database ingestion.
+Center: clean robot plus small cog icon, label “记忆 Agent”. Below it ONLY three tiny labels separated by dots: “理解 · 提取 · 整理”.
+Between Agent and sandbox draw two distinct opposing curved arrows: Agent → Wiki labeled “更新内容与索引”, Wiki → Agent labeled “读取已有记忆”. Both arrows connect clearly to the Wiki container boundary, never through text.
+
+Right container: small container icon and label “用户沙箱” at top. Inside header folder “/root/memory/” with a small “Wiki” badge. Draw a spacious explicit folder tree with branching lines and aligned indentation. EXACT hierarchy:
+ /root/memory/
+ ├─ README.md
+ ├─ INDEX.md
+ ├─ scenarios/
+ │  └─ 星河科技采购/
+ │     ├─ INDEX.md
+ │     └─ details.md
+ ├─ user/
+ │  └─ INDEX.md
+ └─ experience/
+    └─ INDEX.md
+Tree must be accurate: user and experience are siblings of scenarios, not its children; README and root INDEX are directly under /root/memory/. Nested scenario folder and its two files are visible.
+
+Use short semantic labels aligned beside the tree entries and colored group backgrounds to express their meaning, avoid long text:
+ README.md: “维护规则 · 只读”
+ root INDEX.md: “总入口 · 范围与导航”
+ scenarios/: “场景记忆”
+ next to its example folder or its INDEX: “事项 · 进展 · 待办”
+ details.md: “详细材料”
+ user/: “用户记忆”
+ next to user INDEX: “长期背景 · 偏好”
+ experience/: “经验记忆”
+ next to experience INDEX: “方法 · 教训 · 适用条件”
+Use tiny folder/page icons and distinct teal/purple/amber lightly tinted sections for the three layers while maintaining visible tree parent-child links. The right tree is the visual focus and big enough to read, never tiny type. Allow good whitespace and avoid overlapping connectors.
+
+Constraints: no overall title, no footnotes, no paragraphs, no step numbers, no “模拟”, no “教学用例”, no archival pipeline, no Milvus database box, no checkpointer or middleware, no deployment process. The figure describes only messages+prompt+tools → Agent ↔ Wiki inside a user sandbox. Do not depict the Agent executing the business request itself. Exact spelling README.md INDEX.md scenarios/ user/ experience/ details.md.

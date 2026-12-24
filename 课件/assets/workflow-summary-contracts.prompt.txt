@@ -1,0 +1,19 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: Chinese programming course illustration, landscape 16:9, high resolution. New standalone image.
+Create a polished minimal flat vector-style architecture illustration on white background, blue rounded boxes, purple interface layer, orange interruption route, teal continuation. Large readable labels and generous whitespace. No overall title, no paragraphs, no watermark. Show how three different business workflows implement the same seven WorkflowSpec contracts and are operated by shared tools/execution/callback infrastructure.
+
+LEFT COLUMN: three separate workflow tiles with small simple symbols and exact labels "用户询问", "本体更新", "销售报价". Each connects with thin purple line to a shared purple interface frame in the CENTER. All three lines end at the frame, not at individual clauses. Put a small label "实现" near the lines.
+CENTER: a tall wide pale-purple frame labeled "WorkflowSpec · 契约", occupying about half canvas width. It has SEVEN clearly separated rows, in this exact order. Each row contains a short Chinese role label in bold and an API identifier below or beside it, with enough room so identifiers remain unbroken:
+1. "业务输入校验" / "validate_agent_input"
+2. "补齐内部输入" / "convert_agent_input"
+3. "完整输入校验" / "validate_input"
+4. "标题与描述" / "get_title_and_description"
+5. "关联用户" / "get_related_open_ids"
+6. "中断 → 卡片" / "build_card"
+7. "事件 → 恢复命令" / "build_command"
+Use small bracket grouping next to rows 1-2, rows 3-5, row 6 and row 7.
+RIGHT COLUMN: four separated infrastructure nodes, aligned with those groups, connected with directional thin arrows CENTER -> RIGHT: rows 1-2 to node "Agent 工具" with tiny document icon and second short label "准备输入"; rows 3-5 to node "执行入口" with small thread icon and label "创建线程"; row 6 to orange card icon node "交互卡片"; row 7 to teal play icon node "恢复执行". Between the last two right nodes, place a tiny shield + click icon along a downward connection labeled "提交 · 核验", so card -> callback -> resume is clear.
+At far bottom outside the central frame, small matching blue endpoint pills "run_workflow" and "resume_workflow" connect down into one blue rounded rectangle "统一执行", symbolized by a small flow graph. They must visibly be alternatives converging to the same execution function, NOT sequential calls. Endpoint pills may align under left and right sides, centered common rectangle at bottom.
+Only labels as specified. Do not imply WorkflowSpec performs network I/O, sends notifications itself, or validates callback authorization itself. Core concept: business-specific functions implement contracts; shared infrastructure calls them. Avoid tables filled with prose; use clean interface slots, brackets, icons and arrows.

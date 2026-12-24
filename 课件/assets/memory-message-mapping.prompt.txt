@@ -1,0 +1,59 @@
+生成方式：内置 imagegen。
+
+Use case: infographic-diagram
+Asset type: Chinese programming-course diagram, high-resolution landscape, about 3:2 aspect ratio. White background, navy text and thin arrows, rounded pastel blue/violet/teal/amber groups, subtle shadows, flat document and runtime icons. Match polished course diagrams. NO overall title. This is a precise field-mapping diagram, not a prose slide. Use large legible monospace for identifiers, Chinese sans serif for short labels. All ten RawMessageInput fields must appear exactly once in the output record.
+
+Main composition: three aligned columns with small column labels “来源”, “转换 / 补齐”, “RawMessageInput”. Rightmost column is one tall record card with TEN field rows, grouped and color-coded to match source groups. Left column contains five source cards, center contains short transforms and arrows. No crossed connectors. Keep rows aligned. Enough width for code labels. No long paragraphs.
+
+At top left, a small pipeline leading into source message card:
+'state["messages"]' → filter icon → 'message'
+Tiny filter chips: “仅未归档消息”, “跳过 system / 占位消息”.
+Do not confuse source BaseMessage.id with the computed archive record id.
+
+RIGHT RECORD exact row order:
+message
+role
+message_type
+created_at
+thread_id
+run_id
+agent_scope
+agent_name
+sequence
+id
+
+LEFT SOURCES / CENTER TRANSFORMS with arrows pointing to each corresponding right field:
+Group 1, pastel blue source card labeled “图状态中的 message”, visually four source rows:
+- “完整消息” → center 'model_dump(mode="json")' → right 'message'.
+- 'message.type' → center three compact stacked mapping chips 'human → user', 'ai → assistant', 'tool → tool' → right 'role'. The role mapping is exact.
+- 'additional_kwargs.type' → center '缺省 "user"' → right 'message_type'.
+- 'additional_kwargs.created_at' → center '已有则复用；缺失补当前 UTC 毫秒' → right 'created_at'.
+Immediately under this first group, a compact clock annotation connected only to created_at row: “用户输入 / AI 回复 / 工具结果 → 中间件补时间”. Small code 'time_ns() // 1_000_000'. This describes timestamp sources, not another record field. Existing time is preserved.
+
+Group 2, pastel violet source card 'runtime.execution_info', three source rows:
+- 'thread_id' → straight arrow → right 'thread_id'.
+- 'run_id' → straight arrow → right 'run_id'.
+- 'checkpoint_ns' → center '去掉末段；空值用 "main"' → right 'agent_scope'.
+Add one tiny illustrative example for the namespace transformation under this row: '子图|钩子 → 子图'. The source is the current business Agent runtime, not the background memory extraction thread.
+
+Group 3, pale teal source card “中间件配置”:
+- 'config.agent_name' → center '默认 "main_agent"' → right 'agent_name'.
+
+Group 4, pale amber source card “图状态计数器”:
+- 'next_archive_sequence' → center '默认 0，按待归档消息逐条递增' → right 'sequence'.
+Small single follow-up arrow from this group to a tiny pill '归档成功 → 下一序号', no separate output field. It is a persistent archive counter, NOT a current list index.
+
+Group 5, pale purple source card “稳定归档 ID”:
+Show five tiny input chips, all converging into a compact hashing node:
+'user_id', 'thread_id', 'agent_name', 'agent_scope', 'message.id'
+→ center 'JSON 数组 → UUID5' and small 'NAMESPACE_URL'
+→ right 'id'.
+Small label '同一来源 → 同一归档 ID'. Must not use random UUID4 or map message.id directly to output id. All FIVE ingredients must be visible and legible.
+
+BOTTOM narrow separate strip OUTSIDE the RawMessageInput record, with person/shield icon:
+“认证上下文” → 'get_user_id()' → 'user_id' → 'add_messages(..., user_id=user_id)' → database icon “入库”.
+A short connecting arrow from the completed RawMessageInput record into the add_messages call.
+Tiny necessary note “user_id 单独传入，不属于 RawMessageInput”.
+This user_id is also the ID hashing ingredient above; show same distinct small user icon/color for that chip, without a long crossing line.
+
+Constraints: concise source labels and transforms only, no overall title, no body paragraphs, no giant robot illustration, no watermark. Exact spellings of all identifiers, ten output fields, distinguish role from message_type, nested source ID from archive ID, runtime thread from extraction thread. Preserve message as complete JSON including metadata, not content alone. Do not add text or vector fields to RawMessageInput. Do not depict timestamps as model-generated. Every field must have a visually traceable source and transformation.

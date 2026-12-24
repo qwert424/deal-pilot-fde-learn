@@ -1,0 +1,13 @@
+Use case: infographic-diagram.
+Create one polished landscape 16:9 educational illustration for a Chinese course page. No overall title. White background, crisp flat vector-like shapes, generous whitespace, restrained navy/blue, amber, teal palette, legible simplified Chinese labels, subtle rounded cards. The image must communicate visually, with very little text.
+
+Show a single clear left-to-right workflow in five positions:
+1. A small blue incoming lead card, with a person/company icon, only a few filled lines and several empty dotted slots. Label exactly “销售线索”.
+2. A central amber-accented agent node, with a simple friendly AI symbol and puzzle-piece / bridge imagery filling the empty slots. Label exactly “信息补全 Agent”. This is the visual focus.
+3. A teal structured-data document with braces { }, fully filled orderly rows and small checkmarks. Label exactly “完整报价数据” and one small technical label “JSON”.
+4. A navy processing node with a simple document-production icon. Label exactly “Delivery Agent”.
+5. A finished professional proposal document icon with a red PDF badge and tiny chart/table graphics, not detailed readable text. Label exactly “报价方案 PDF”.
+
+Use clean solid arrows only from 1 to 2 to 3 to 4 to 5. Highlight the transformation from the sparse lead card to complete JSON using a light amber dashed span/bracket that sits below positions 1–3, spanning only this early part of the workflow. Label that span exactly “信息缺口”, with the agent visibly bridging or filling it. The gap is between the sales lead and complete proposal data, NOT between JSON and Delivery Agent. The information-completion Agent produces data; Delivery Agent produces the PDF. These responsibilities must be unmistakable.
+
+Only the six concept labels above plus “JSON” and the PDF badge may appear; no paragraphs, no extra headings, no numbered steps, no decorative technical gibberish, no extra agents, no human roles, no side branches, no watermark. Strong visual hierarchy, diagram fills the canvas comfortably without a huge blank top area.

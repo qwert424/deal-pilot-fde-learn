@@ -1,0 +1,25 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: a Chinese programming course illustration explaining three public workflow service functions, wide landscape 16:9.
+Create a clean flat vector-style educational illustration on a pure white background, consistent with a modern blue-accented technical course diagram. No overall title. Three spacious horizontal rows, separated only by very faint dividers. Each row communicates WHEN to call a function, its EXACT function name, and its CORE RESULT through a short visual left-to-right flow. Large readable typography, plenty of white space, restrained blue, orange for interruption, teal for status. Do not turn this into a dense text table. Graphics should explain the behavior, with minimal short labels.
+
+ROW 1:
+Left: small user/request icon with a plus symbol, short label "发起新流程".
+Middle: rounded blue function block, Chinese label "执行工作流" above the EXACT single-line monospaced name "run_workflow".
+Right: a newly created miniature node-and-arrow workflow with a play badge, accompanied by a small ID ticket labeled "thread_id". Short labels "开启新工作流" and "返回工作流编号".
+Directional arrows: left -> function -> right. Visually this is starting a NEW workflow and receiving its ID, not returning completed results.
+
+ROW 2:
+Left: a Feishu-style interactive card with a cursor clicking a checkmark button, and a nearby small orange pause symbol showing that a workflow is interrupted. Short label "中断后，用户做出选择".
+Middle: rounded blue function block, Chinese label "恢复工作流" above EXACT single-line monospaced name "resume_workflow".
+Right: a small workflow diagram whose orange paused node transitions via an arrow to blue subsequent nodes, with a play symbol. Short label "原工作流继续执行".
+Directional arrows: left -> function -> right. This resumes the SAME workflow, not starting another instance.
+
+ROW 3:
+Left: a magnifying glass looking at a ticket labeled "thread_id". Short label "了解流程进展".
+Middle: rounded blue function block, Chinese label "查询工作流状态" above EXACT single-line monospaced name "get_workflow_status".
+Right: a clean document icon with three timeline dots and short gray lines, short label "读取已记录的状态".
+Directional arrows: left -> function -> right. This reads saved progress history; do not imply real-time execution monitoring or that the query advances the workflow.
+
+Typography: make the three exact English function names prominent, complete and unbroken, with accurate underscores. Similar visual weight for the three rows. Optional subtle rounded row backgrounds, consistent with blue-bordered rounded shapes. No source code, no parameters, no module path, no legend, no footer, no overall heading, no numbering, no long explanation, no extra text beyond labels specified. The iconography and arrows should carry most of the explanation.

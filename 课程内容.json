@@ -1,0 +1,218 @@
+{
+  "title": "FDE项目：商机智航-企业数据资产价值重塑",
+  "author": "袁进",
+  "description": "",
+  "playerPath": "AI大全栈 / AI / FDE项目：商机智航-企业数据资产价值重塑",
+  "resourceUrl": "https://gitee.com/dev-edu/deal-pilot",
+  "skills": [
+    "认识FDE岗位",
+    "本体",
+    "Ontology",
+    "推理器",
+    "RDF",
+    "OWL",
+    "Turtle",
+    "本体数据建模",
+    "本体存储方案",
+    "GraphDB",
+    "SparQL",
+    "定义本体更新工作流",
+    "飞书交互式卡片",
+    "通用工作流设计",
+    "工作流程隔离",
+    "区分消息类型",
+    "Agent主动推送消息",
+    "非阻塞式中断",
+    "表单消息",
+    "生成pdf",
+    "分层记忆系统",
+    "原始消息归档",
+    "用户偏好",
+    "基于场景的记忆",
+    "记住经验教训",
+    "实现记忆中间件",
+    "Agent开发的核心逻辑",
+    "多Agent编排",
+    "Super Agent",
+    "权限控制",
+    "租户隔离",
+    "动态权限规划",
+    "提示词注入",
+    "PII检测",
+    "意图识别",
+    "性能优化",
+    "成本控制",
+    "尾迹",
+    "错误处理",
+    "数据中台",
+    "Text to SQL",
+    "Skill vs Tool vs MCP vs CLI",
+    "Agent 自进化",
+    "评测指标",
+    "工程结构"
+  ],
+  "type": "录播",
+  "status": "已上架",
+  "catalog": [
+    {
+      "title": "什么是FDE",
+      "showIndex": true
+    },
+    {
+      "title": "什么是本体",
+      "showIndex": true
+    },
+    {
+      "title": "本体数据建模",
+      "showIndex": true
+    },
+    {
+      "title": "本体存储方案",
+      "showIndex": true
+    },
+    {
+      "title": "GraphDB",
+      "showIndex": true
+    },
+    {
+      "title": "GraphDB API",
+      "showIndex": true
+    },
+    {
+      "title": "Agent接入本体查询",
+      "showIndex": true
+    },
+    {
+      "title": "定义本体更新工作流",
+      "showIndex": true
+    },
+    {
+      "title": "交互式卡片",
+      "showIndex": true
+    },
+    {
+      "title": "接收交互式回调",
+      "showIndex": true
+    },
+    {
+      "title": "在飞书中对接工作流",
+      "showIndex": true
+    },
+    {
+      "title": "Agent接入工作流",
+      "showIndex": true
+    },
+    {
+      "title": "区分消息类型",
+      "showIndex": true
+    },
+    {
+      "title": "Agent主动推送消息",
+      "showIndex": true
+    },
+    {
+      "title": "非阻塞式询问",
+      "showIndex": true
+    },
+    {
+      "title": "多模态消息",
+      "showIndex": true
+    },
+    {
+      "title": "表单消息",
+      "showIndex": true
+    },
+    {
+      "title": "生成报价方案",
+      "showIndex": true
+    },
+    {
+      "title": "填补信息缺口",
+      "showIndex": true
+    },
+    {
+      "title": "完整报价方案工作流",
+      "showIndex": true
+    },
+    {
+      "title": "工作流总结",
+      "showIndex": true
+    },
+    {
+      "title": "生产级记忆系统设计",
+      "showIndex": true
+    },
+    {
+      "title": "原始消息归档",
+      "showIndex": true
+    },
+    {
+      "title": "分层记忆提取",
+      "showIndex": true
+    },
+    {
+      "title": "实现记忆中间件",
+      "showIndex": true
+    },
+    {
+      "title": "Agent开发的核心逻辑",
+      "showIndex": true
+    },
+    {
+      "title": "多Agent编排",
+      "showIndex": true
+    },
+    {
+      "title": "权限控制",
+      "showIndex": true
+    },
+    {
+      "title": "意图识别",
+      "showIndex": true
+    },
+    {
+      "title": "性能优化",
+      "showIndex": true
+    },
+    {
+      "title": "成本控制",
+      "showIndex": true
+    },
+    {
+      "title": "尾迹",
+      "showIndex": true
+    },
+    {
+      "title": "错误处理",
+      "showIndex": true
+    },
+    {
+      "title": "数据中台",
+      "showIndex": true
+    },
+    {
+      "title": "Text to SQL",
+      "showIndex": true
+    },
+    {
+      "title": "外接程序",
+      "showIndex": true
+    },
+    {
+      "title": "Agent自进化",
+      "showIndex": true
+    },
+    {
+      "title": "评测指标",
+      "showIndex": true
+    },
+    {
+      "title": "工程结构",
+      "showIndex": true
+    },
+    {
+      "title": "Agent Server商业授权问题",
+      "showIndex": true
+    }
+  ]
+}

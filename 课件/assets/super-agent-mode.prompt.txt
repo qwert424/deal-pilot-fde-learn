@@ -1,0 +1,11 @@
+Use case: infographic-diagram
+Asset type: 中文 AI 视频课程插图，横向16:9。
+Input image: existing Super Agent diagram is the EDIT TARGET.
+Redraw the attached diagram to correct the location and ownership of the conversation. Preserve the clean white background, blue/green/orange palette, rounded cards, Chinese typography, three independent Worker sessions. No overall title.
+顶层：左边“用户 / 事件”，中间“Router”卡片（小标签“接收 · 分派”），右边紧邻Router的会话卡片“Router 会话”。把Router和Router会话一起包在一个浅蓝色外框内，明确这份会话属于Router。用户/事件箭头进入Router。Router与自己的会话用一条短连接线关联。
+Router 会话卡片内画用户消息气泡，以及蓝绿橙三个精简报告气泡，分别简短标“A 完成”“B 完成”“C 完成”，用消息追加的位置表达Worker完成后向Router会话追加报告，不是共享Worker的全部上下文。
+下方并列“Worker A”“Worker B”“Worker C”三个独立圆角容器，分别蓝绿橙。每个保留“独立会话”、气泡栈、小循环箭头和“保留上下文”存储图标。
+Router向每个Worker分别画实线向下箭头，标注一次“异步分派”。每个Worker各自有一条同色虚线返回箭头，从该Worker自身顶部或侧边出发，清楚地向上汇入右上方Router会话卡片，箭头必须落到“Router 会话”，不落到别的Worker。用宽阔的间距和边缘走线避免交叉，虚线箭头整体仅标一次“完成后追加报告”。必须三个Worker都有各自的返回线，不能画成仅Worker C向Router汇报。
+彻底删除原图底部的“原对话”公共横栏，以及Worker下方的“回复”“后续消息”双向箭头。Worker之间不连线，没有共享会话池。底部仅保留“多任务并发 · 会话持续”。
+文字少，图形清晰，所有元素留白充分。核心是Router拥有自己的会话；各Worker拥有独立上下文；异步完成报告被追加到Router会话。
+本次重点修正连线：不要使用各自绕行到右边的三条长虚线。改成一条灰色虚线“报告汇聚线”，位于Router区域与Worker区域之间；每个Worker顶部各有一根短的同色虚线向上，连接同一条报告汇聚线。汇聚线的最右端向上转折，箭头明确指向Router会话右侧。用一次标签“完成后追加报告”。三条报告连接必须完整连续，不能悬空断开。实线分派线与虚线汇报线在不同高度，留出足够空间。保留所有其他内容和布局。

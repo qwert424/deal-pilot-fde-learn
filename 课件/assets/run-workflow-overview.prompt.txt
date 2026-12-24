@@ -1,0 +1,28 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: Chinese programming course recap diagram of run_workflow implementation, landscape 16:9.
+Make a SIMPLE polished flat vector teaching flowchart on pure white, blue rounded boxes and arrows, teal background task lane, orange interrupt branch. Large labels, ample whitespace, no overall title. This is a recap, not exhaustive source code. Exactly two horizontal flow lanes and a slim storage footer. Use icons to reduce text.
+
+TOP LANE, label "run_workflow":
+Four compact blocks left to right, connected by arrows:
+1 input document icon, label "名称 + 输入".
+2 registry/check icon, labels "WORKFLOWS" and "validate_input".
+3 shared user + new thread icon, labels "shared_workflow" and "创建线程".
+4 clock/pen icon, label "记录启动".
+Then a scheduling fork labeled "create_task": the BLUE caller path goes RIGHT to a ticket labeled "返回 thread_id" and a small arrow "调用方继续"; a TEAL branch goes DOWN into the lower lane. Returning the ID must visibly happen independently of graph completion.
+
+LOWER LANE, pale teal rounded container label "后台协程 · _execute_workflow_run":
+The downward spawning branch enters its left side. A compact connected-node graph icon labeled "Agent Server" and "同名图 · input", with a tiny shared identity badge "shared_workflow", represents running the named LangGraph on the new thread.
+From this graph, split into TWO clean rightward result branches, vertically separated:
+Orange upper branch labeled "中断" -> compact block "build_card" -> Feishu-style interactive card with check/cross buttons, short label "发送 / 复用卡片" -> user click icon, short label "等待选择".
+Blue lower branch labeled "结束" -> checkmark and short label "记录完成".
+Put a small secondary orange warning icon near the graph with label "异常也记录", without an additional elaborate error branch.
+The graph interrupt waiting and completion are alternative outcomes; do not connect them sequentially.
+
+SLIM FOOTER across bottom:
+A small cylinder labeled "共享 Store" with tag "thread_id", a pen label "record_workflow_status", a rightward arrow labeled "get_workflow_status", and document icon labeled "完整状态记录".
+Use ONE subtle dashed association from the flow area to this footer, labeled "状态记录"; this is a logging relationship, not a control-flow join.
+Small concise note within footer "启动 · 审核 · 完成 · 异常" identifies stored records. Do not imply the generic service automatically records every node; specific graph code records review progress.
+No arrow from background completion back to caller return.
+Do not include parameters, full source paths, repeated explanations of previous diagrams, giant database schemas, numbered steps, overall title, watermark or dense prose. English identifiers exact and unbroken. Distinguish caller return from background work clearly. Keep the whole diagram light, balanced and readable.

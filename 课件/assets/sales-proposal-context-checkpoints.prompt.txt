@@ -1,0 +1,27 @@
+Use case: infographic-diagram.
+Generate one polished 16:9 landscape educational illustration in Simplified Chinese, visually matching a clean white-background workflow diagram with rounded blue containers, small friendly robot icons, amber human-form icons, teal checkpoint storage, dark charcoal readable text, thin clean arrows and abundant whitespace. No overall title or subtitle, no paragraphs, no decorative watermark. Explain HOW the information-completion Agent retains graph state using LangGraph child-graph checkpointing, not just that it has memory.
+
+Composition: two upper rounded parent-workflow containers, the LEFT one about 70% of width and RIGHT one about 25%, separated by generous whitespace. One broad lower container for the shared checkpoint storage spans beneath BOTH. No connector crosses between the two workflow threads or between their state partitions.
+
+LEFT parent container top-left short label “工作流线程 01”, with small secondary label “thread_id = 01”.
+Inside this container:
+- Left small blue nested child container with robot icon labelled “信息补全 Agent”, and a small tag “首轮”. A client-document icon labelled “客户线索” enters this first call.
+- Middle amber person-and-form icon labelled “人工答复”. A horizontal arrow from first Agent to this form is labelled “中断”; a horizontal arrow from form to the second Agent is labelled “本轮新消息”.
+- Right blue nested child container labelled “信息补全 Agent”, tag “下一轮”. Inside it draw a stack of chat bubbles plus a new chat bubble with a plus sign to visually show old history plus the new input. Its outgoing arrow points to a small JSON/document icon labelled “结构化结果”.
+- At the bottom of this parent workflow container, one quiet blue code-style pill centered under both calls, exact text “checkpointer=True”. The two Agent boxes represent successive calls to the SAME persistent child graph, not separate business agents. Avoid Agent A / Agent B terminology.
+
+RIGHT parent container top-left short label “工作流线程 02”, small secondary “thread_id = 02”. Inside a single small nested child box with a robot labelled “信息补全 Agent”. It must visibly belong to its own separate workflow container.
+
+LOWER storage container label “检查点存储” and small label “Server 提供”. Divide its interior into two physically separate clean partitions aligned with the upper workflow containers.
+LEFT partition label “01 · 子图命名空间”. Draw a neat row of three tiny state icons: speech bubbles labelled “消息历史”, wrench + result document labelled “工具结果”, a checklist labelled “其他图状态”. These represent the checkpointed Agent graph state, not files in a sandbox.
+RIGHT partition label “02 · 子图命名空间”. Show its own small independent state stack labelled “独立状态”.
+Use a clear divider / gap and a small closed-lock symbol between partitions to depict thread isolation within the SAME checkpoint storage service. Do NOT imply separate physical databases or separate sandboxes.
+
+Connectors crucial for explanation:
+1. A blue arrow DOWN from the first Agent call in thread 01 into its left checkpoint partition, labelled “保存”.
+2. A teal arrow UP from that same left checkpoint partition into the second Agent call in thread 01, labelled “恢复”.
+3. A separate thin blue arrow DOWN from the second Agent call into that same partition, labelled “保存更新”. Make the up/down arrows visibly distinct and not overlap.
+4. Thread 02's Agent connects ONLY to the right partition via two short separate up/down arrows. No extra text necessary.
+The chronological main arrows and save/restore arrows must not intersect confusingly. The full graph state lives in checkpoints; only the small structured-result document exits the info Agent to the parent workflow.
+No implementation filenames, no large code blocks, no approval stage, no claim of a permanently running process, no separate cloud for each thread, no sandbox isolation claim, no dependency on retaining a Python object in memory.
+Exact Chinese labels as given. Prioritize a readable hierarchy, large type, restrained text, nesting and arrow directions.

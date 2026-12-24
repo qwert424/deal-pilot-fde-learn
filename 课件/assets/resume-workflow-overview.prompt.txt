@@ -1,0 +1,27 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: Chinese programming course recap of resume_workflow, landscape 16:9.
+Create a SIMPLE polished flat vector educational diagram on pure white, matching a blue caller lane, teal background coroutine lane and slim blue storage footer. Rounded blue borders, sparse icons, orange interrupt branch, readable Chinese and exact English identifiers. NO overall title. Recap-level detail only. Highlight original thread reuse.
+
+TOP LANE:
+At far left a compact Feishu card with check/cross buttons and clicking hand, label "用户选择".
+Arrow to a small precondition box labeled "回调处理" with short sublabel "核验并更新卡片". This is OUTSIDE the resume_workflow function boundary: validation of operator, workflow, pending interrupt occurs in the caller.
+Arrow into a blue rounded group labeled "resume_workflow". Within the group only two compact blocks: "名称 + thread_id + 事件" -> registry/transform block with two labels "WORKFLOWS" and "build_command". This converts the card event into a resume command.
+Then scheduling fork "create_task": BLUE rightward path ends with "返回 None" and arrow "调用方继续"; TEAL downward branch enters background lane. Must not imply return waits for graph completion. No new thread is created.
+
+LOWER LANE, pale teal rounded frame label "后台协程 · _execute_workflow_run":
+Spawning branch leads to a compact node-graph icon labeled "Agent Server", with two concise badges "shared_workflow" and "原线程 · command". Include small play/resume symbol to show continuation of original interrupted workflow.
+From that graph split into two clean alternative result paths:
+Orange upper branch "再次中断" -> block "build_card" -> Feishu card labeled "发送新卡片" -> user click icon labeled "等待下一次选择".
+Blue lower branch "结束" -> checkmark labeled "记录完成".
+Small warning badge near graph "异常也记录". No detailed error paths. The two outcomes are alternatives, never connected sequentially.
+Do not show reuse of the old approval card here; subsequent interrupt uses a new card.
+Do not draw a direct automatic loop from card to graph; next user choice triggers another callback.
+
+SLIM FOOTER:
+Match a blue-outlined strip containing small cylinder "共享 Store" and tag "thread_id", pen icon with "record_workflow_status", a read arrow labeled "get_workflow_status", and output document "完整状态记录".
+Short event labels "审核 · 完成 · 异常".
+One subtle dashed association from flow to footer labeled "状态记录". The footer is an ancillary record/query relationship, NOT a mandatory next execution step. Do not imply queries resume execution.
+
+No full function parameters, no code snippets, no source paths, no titles, no numbering, no paragraphs or excessive repeated details. Use wide boxes for exact single-line identifiers. The source and destination of every arrow must be clear, noncrossing, with enough whitespace. Keep diagram light and consistent with the preceding run_workflow overview.

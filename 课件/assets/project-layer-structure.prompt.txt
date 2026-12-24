@@ -1,0 +1,24 @@
+Use case: infographic-diagram
+Create a polished minimalist educational architecture diagram, wide landscape 16:9, high resolution, white background, crisp Chinese typography and accurate monospaced English folder names. NO overall title, no decorative header, no footer, no watermark. Two columns: LEFT 48% is a single coherent directory tree; RIGHT 44% is a vertical three-layer architecture. Wide clear gutter.
+Use three consistent subtle colors: services blue, business green/teal, infrastructure amber. On the left, tint each corresponding directory group subtly and use colored folder icons. On the right use matching tinted rounded rectangular layer boxes. The left groups and right boxes must align vertically so three thin horizontal dashed correspondence lines with NO arrowheads connect each root directory to its matching right box, never cross.
+Left tree is rooted at "project/" and has EXACTLY these directories, in this top-to-bottom order (same project structure, arranged to match the stack):
+project/
+├── services/
+│   └── api/
+├── business/
+│   ├── sales_agent/
+│   ├── retrieve_agent/
+│   └── .../
+└── infrastructure/
+    ├── gateway/
+    ├── config/
+    ├── sandbox/
+    ├── middlewares/
+    ├── mcp/
+    └── observability/
+Render tree branch lines accurately: all three major folders are siblings under project; all leaf folders belong only to their immediate parent. Do not add other directories or long inline comments.
+Right TOP blue layer: large label "服务层"; below "对外提供 HTTP 服务"; simple small API/server icon and text "调用业务 Agent".
+Right MIDDLE green layer: large label "业务层"; below "实现业务 Agent"; two small compact elements "销售 Agent" and "检索 Agent" with simple agent icons.
+Right BOTTOM amber layer: large label "基础设施层"; below "提供通用能力"; six concise small elements in two rows of three: "网关", "配置中心", "沙箱", "通用中间件", "MCP", "观测与评估".
+Between right top and middle boxes, one clear solid downward arrow labeled "依赖". Between middle and bottom boxes, one clear solid downward arrow labeled "依赖". These are the ONLY arrows. They must point DOWN, showing services depends on business, business depends on infrastructure. Never show bidirectional arrows.
+The infrastructure box may be taller to match its six folder rows. Keep text large and readable, spare well-spaced composition, flat professional vector-like visual quality, no 3D. All Chinese text must be exact. The image itself must clearly explain the directory-to-layer mapping through alignment, matching colors and dashed lines.

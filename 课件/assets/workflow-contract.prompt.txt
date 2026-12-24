@@ -1,0 +1,33 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: Chinese programming course architecture illustration explaining extensible workflow contracts and registry, wide landscape approximately 16:9.
+Create a polished flat vector-style teaching diagram on pure white, consistent blue rounded borders, teal implementation accents, small orange interrupt accents, ample whitespace and very readable Chinese/English. NO overall title. Explain two facts clearly: a generic workflow service looks up a WorkflowSpec implementation by workflow name in a registry, and separately runs the graph with that SAME name on Agent Server. The registry contains contract objects, NOT executable graph definitions.
+
+Organize as an upper architecture region and a lower contract region, using icons and arrows, no dense prose.
+
+UPPER REGION (~55% height):
+Left: a small input ticket with two short lines "工作流名称" and "相关输入", arrow right into a blue rounded block labeled "通用工作流服务".
+Right of the service: a separate rounded container labeled "Agent Server", containing a small connected-node workflow diagram with one orange pause node. Label the graph "ontology_update". Arrow from service to this server labeled "按同名执行 / 恢复". The server graph and registry must be visually separate.
+Directly below the service, inside this upper region: compact registry box labeled "注册中心 · WORKFLOWS". Inside show two simple mappings:
+solid highlighted row "ontology_update → 本体更新契约"
+a lighter dashed row "其他图名称 → 其他契约".
+Use small tag "未来扩展" for the dashed row. A downward arrow from service to registry labeled "按名称查找", and an upward arrow from registry back to service labeled "契约实现". Keep these two arrows clear and uncrossed.
+To the left of this registry, beneath the input ticket, two compact plugin tiles: solid teal tile "本体更新" and a lighter dashed tile "其他工作流" with tiny "未来扩展" label. They represent specific workflows implementing the common contract. Merge arrows from these two tiles into the registry, label the merged arrow "注册". No third named workflow is needed.
+
+LOWER REGION (~35% height):
+A broad pale-blue rounded container labeled "WorkflowSpec". This is a unified common contract. Arrange EXACTLY THREE evenly sized visual capability cards horizontally inside it:
+1. Small checklist icon. Exact identifier "validate_input". Beneath it a short visual input-to-checkmark arrow and concise label "校验启动输入".
+2. Small orange pause icon pointing to an interactive-card icon. Exact identifier "build_card". Concise label "中断内容 → 卡片配置".
+3. Small clicking-hand/card icon pointing to a command/play icon. Exact identifier "build_command". Concise label "卡片事件 → 恢复命令".
+Do not imply build_card sends cards or build_command itself executes a graph.
+Connect the concrete plugin tiles from the upper region to this common WorkflowSpec container using one clear dashed relationship line labeled "实现契约". It should be obvious every concrete workflow supplies these same three capabilities; avoid UML arrowhead ambiguity.
+
+Critical visual semantics:
+- The ordinary caller supplies graph name and relevant input to a reusable service.
+- The service selects the contract using that graph name.
+- Concrete workflows register their contract implementations.
+- Agent Server separately owns and runs the graph using the same registered graph name.
+- Only ontology_update is currently registered; other workflows are dashed future extensions.
+- Three contract capabilities are parallel, not a sequential pipeline.
+Keep text to these exact short labels only, no parameters, source paths, long explanation, numbering, title, watermark, or decorative filler. Function names must be accurate, single-line and unbroken. Use clean directional arrows and generous spacing, no overlapping text or crossing wires.

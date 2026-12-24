@@ -1,0 +1,15 @@
+Use case: infographic-diagram
+Asset type: 一张中文技术课件配图，清晰的 2×2 四格对比，宽屏横向构图约 16:10，建议高分辨率 2400×1500 或更高，白色背景。
+Primary request: 对比 Tool、MCP Tool、CLI、Skill 四种外接程序实现形式，用框的嵌套位置和准确箭头展示调用关系及程序逻辑的位置。严格遵照下面四格，不添加其他架构或概念。
+Style: 精致扁平矢量风技术示意图，深灰中文无衬线字体，线条清晰，蓝色 AI 节点，浅青工具框，橙色“程序逻辑”内嵌块，紫色 Skill 文档。四格面积一致，用细浅灰分隔线分开，各格只有一个形式名称，不加总标题。少量短标签，大字号，充足留白。所有箭头可清晰追踪，避免交叉。
+Top-left panel, heading “Tool”:
+横向 AI → Tool。AI 用简洁的蓝色模型节点表示。Tool 为一个较大浅青圆角矩形，内部嵌一个橙色小块，写“程序逻辑”。AI 到 Tool 是直接的实线向右箭头。此格不加额外中间节点。
+Top-right panel, heading “MCP Tool”:
+横向 AI → Tool 壳 → MCP Tool。Tool 壳是空心浅青边框的薄封装节点，没有程序逻辑块。最右 MCP Tool 是独立较大圆角矩形，其内部嵌橙色“程序逻辑”块。两个实线箭头均向右。程序逻辑只在 MCP Tool 内部。
+Bottom-left panel, heading “CLI”:
+AI → 通用工具。通用工具框内第二行用小字“Bash / Execute”。通用工具向右分叉到上下两个终端命令框，箭头标签只写“执行”。上分支为“通用命令”，内部显示简短命令示例“ls / grep”。下分支为“自定义命令”，内部嵌橙色“程序逻辑”块。程序逻辑不在 Bash / Execute 内。所有框和箭头留足间距。
+Bottom-right panel, heading “Skill”:
+用上下两行表示同一个 AI 的先读取后执行过程，左边两行均为蓝色 AI 节点，上下 AI 用一条简短向下线表示同一模型的后续步骤。
+第一行 AI → read_file → Skill 文档，实线向右箭头，read_file 用与其他工具相同的浅青框。Skill 文档内部写“提示词”，不写“程序逻辑”。从 Skill 文档底部向左下方的第二行 AI 画一条紫色虚线回传箭头，标注“使用指引”，明确是 Skill 内的提示词返回给 AI。
+第二行 AI → 通用工具 → 任务完成。通用工具框内第二行写“Bash / Execute”。第二行 AI 旁边短标签“按指引调用”。Task end 用小勾图标及“任务完成”。关键语义：AI 用 read_file 读取 Skill 内的提示词，随后 AI 根据提示词调用通用工具完成任务；Skill 自己不执行工具，Skill 到通用工具之间绝不能直接画调用箭头。
+Constraints: 四格标签准确，逻辑块必须嵌在正确框里。不要长段落、图例、脚注、额外说明、总标题、装饰人物或水印。各格短标题只用“Tool”“MCP Tool”“CLI”“Skill”。

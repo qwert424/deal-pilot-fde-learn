@@ -1,0 +1,24 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: one polished Chinese programming-course illustration, wide landscape 16:9, high resolution.
+Primary request: visually explain the CURRENT non-blocking ask_user workflow implementation, using separate Agent and workflow execution tracks and a separate user interaction card. White background, crisp flat vector-like artwork, rounded shapes, restrained blue / teal / orange palette, dark navy readable labels, generous whitespace. NO overall title. Let arrows, nesting, icons and placement explain the behavior; no paragraphs or footnotes.
+
+Composition: three clearly separated horizontal bands. Top: main Agent in blue. Middle: independent workflow in teal. Bottom: standalone interaction card and human user. Time generally moves left to right.
+TOP:
+At upper left, a simple friendly robot/computer icon labeled "主 Agent", then a small action block labeled exactly 'run_workflow("ask_user")'. From that action a BLUE rightward arrow goes to a small return marker "返回流程 ID", then to a blue block "继续其他任务". The top path does not stop for a human answer. Add one compact orange label near this path "不等待用户回答". Place a SECOND blue Agent activity at the upper far right labeled "继续处理", with a visible gap from the earlier activity. This later activity is triggered by a notification arrow from the middle band, NOT by an arrow returning directly from the human.
+MIDDLE:
+A downward TEAL spawning arrow from the call enters a softly tinted rounded container labeled "独立工作流". This container shows a tiny start dot, EXACTLY ONE large rounded business-node box labeled "ask_user", then a tiny end dot labeled "结束".
+Inside the SINGLE ask_user node show two moments of the SAME node: on the left, an orange pause symbol with the short label "interrupt"; on the right, a teal play symbol with the short label "恢复". Link these moments subtly inside the box, never draw them as separate business nodes. The user answer must arrive at the right-hand resume moment. After resume, the flow reaches the end dot. A branch from the post-resume path goes to a small envelope icon labeled "后台通知", with an upward green arrow into the top-right "继续处理" Agent activity. This represents asynchronous send_agent_message, not waiting for Agent completion. Keep the end dot independent of the Agent continuation so the workflow ends without waiting for the Agent reply.
+BOTTOM:
+A clearly separate white chat-card illustration, orange accent, labeled "独立交互卡片", is placed below the left/pause side of the workflow. A downward arrow from the interrupt side to this card is labeled "执行层发送".
+The card contains only minimal illustrative UI: a short question mark bubble, two radio choices "A" and "B", a visible text input labeled "自定义", and one small "提交" button. It is a single-select-with-custom example; do not imply any modification to the main Agent's reply card.
+To the right of the card, a human avatar labeled "用户" touches/selects the card. A rightward answer arrow labeled "用户决断" leaves the card, then turns upward to the RESUME side of the SAME ask_user node. Label the upward segment exactly "resume_workflow".
+Meaning and precision:
+- One independent workflow, one business node, one distinct user card.
+- Workflow pauses; Agent does not wait. After human submission, resume the same node, record the answer and schedule a background notification, then end.
+- No direct arrow from user to main Agent.
+- No second workflow node for notification; envelope is outside the business-node box and depicts a background task.
+- Do not draw the future proposal of reusing/updating the current Agent reply card.
+- Do not add an approval step before starting.
+Typography: accurate simplified Chinese and unbroken Latin identifiers, large enough for a course slide, exact short labels only. Avoid title, explanatory paragraphs, watermarks, brand logos, excessive decorations, clutter and crossing arrows.

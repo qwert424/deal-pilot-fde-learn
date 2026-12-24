@@ -1,0 +1,26 @@
+Generation mode: built-in image_gen
+
+Use case: infographic-diagram
+Asset type: Chinese AI programming course illustration, wide landscape 16:9, high resolution.
+Create a new polished minimal flat vector-style architecture diagram on a white background. It illustrates a FUTURE design direction: a data platform offers low-code workflow authoring, exports JSON configuration, and the Agent system reads that configuration to dynamically construct executable workflows. This is not a depiction of an already implemented feature. No overall title, no paragraphs, no watermark. Use large crisp simplified Chinese labels, a few English JSON field names, generous whitespace, blue for platform and ordinary nodes, purple for JSON/configuration, orange for human approval, teal for executable workflow. Use the geometry, nested frames, recognizable icons and arrows to carry the explanation.
+
+Composition: three clear major regions left to right. Left 45% width, middle 15%, right 32%, remaining for arrows and whitespace. Vertically centered full process with generous margins.
+LEFT REGION is a large pale-blue rounded enclosure with the compact label "数据中台". Inside is a browser-like visual editing canvas labeled "低码编排". At its top-left a small node palette of square icons (gear, branching diamond, human checkmark). In the main canvas draw an actual simple drag-and-drop flow, with selection handles on one node and a visible cursor dragging an edge:
+an input circle -> blue gear processing node -> orange approval node -> teal end circle.
+Below the flow, visually connected to the selected processing and approval nodes, show two compact settings panels side-by-side:
+processing panel labeled "节点逻辑", containing only three short chip labels "输入", "处理", "输出", with gear/sliders icons;
+approval panel labeled "审批规则", containing only three short chip labels "触发条件", "审批人", "审批方式", with person/checklist icons.
+A small label "节点与连线" next to the editable graph makes it explicit that both nodes and edges are configurable. Ensure the approval node itself is at an editable position in the graph, with short label "审批"; this illustrates choosing where approval happens. The panels show how the node operates and how approval works. Do NOT fill with text explanations, screenshots of real products, or long configuration forms.
+
+MIDDLE REGION: a bold purple arrow from the data platform points to a large purple folded-corner document, arrow labeled "生成". Document label "JSON 配置". Inside show a large curly brace pair enclosing ONLY four simple stacked field labels:
+"nodes"
+"edges"
+"logic"
+"approval"
+These are conceptual configuration categories, not a complete JSON schema. Use icons or simple short horizontal accent lines, no JSON values, no full code dump.
+This document points to the right region using a purple arrow labeled "读取".
+
+RIGHT REGION: large pale-teal rounded enclosure labeled "Agent 系统". Inside at top a compact gear/assembly icon node labeled "动态构建"; the arrow from JSON enters this node. A clear downward teal arrow connects it to a distinct nested frame labeled "可执行工作流". Inside that frame redraw the SAME topology from the left editor: input circle -> processing gear node -> orange approval pause node -> end circle. Use a bent path or 2x2 arrangement for readability, preserving sequential ordering. Orange approval node has a small pause symbol and person-check icon, showing a runtime interrupt. Under it, a small orange loop with a card icon and a person clicking, labeled only "审批 · 恢复", returns to the approval node. Visually convey that node logic, topology, and approval behavior are instantiated from the JSON, not authored manually in the Agent system.
+At the bottom inside the Agent system enclosure, a slim shared foundation strip with four small icons and short labels: "契约", "中断", "状态", "通知". It supports the executable workflow above, indicating reuse of common workflow infrastructure.
+
+Maintain visual hierarchy: platform low-code canvas -> single JSON document -> Agent dynamic constructor -> executable workflow. No arrow returning from runtime to editor. Do not depict an LLM inventing the workflow, automatic code generation, a database querying workflow records, a deployed existing feature, or extra cloud services. No overall title, no numbered explanations, no slogans. All text short and readable. Avoid crossing arrows, overlaps, and unnecessary decorations.

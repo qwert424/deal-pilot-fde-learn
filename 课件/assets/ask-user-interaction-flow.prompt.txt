@@ -1,0 +1,17 @@
+Built-in image_gen; original generation prompt:
+
+Use case: scientific-educational. Create a polished Chinese courseware illustration, wide landscape 16:9, high resolution, white background, restrained blue/teal/amber palette, crisp readable Chinese typography, flat vector-like teaching graphics with friendly small human/robot icons. NO overall title, NO watermark, NO paragraphs. Explain using grouping, branching, arrows and cards, with only the specified short labels.
+
+Show the complete implemented ask_user workflow for THREE alternative interaction modes in one image. Organize as a clean two-row serpentine flow with generous spacing:
+Top row flows LEFT TO RIGHT:
+1. Small Agent robot at far left beside a small parameter sheet labeled "run_workflow", "ask_user"; the sheet has only "title · description · kind".
+2. Arrow to a clearly bounded light-blue server workflow area labeled "独立线程". Inside, a pause symbol labeled "interrupt" followed by a small card-construction gear labeled "build_card". A small side arrow from the originating Agent goes down to a small task icon labeled "继续其他任务" to express nonblocking execution. It must NOT connect to the return path.
+3. The gear branches into THREE compact vertically stacked actual-looking mini card previews. Each branch clearly represents an alternative, not consecutive stages:
+- amber branch labeled "approval", contains two buttons "同意" and "拒绝", input tag "无额外字段".
+- blue branch labeled "single_select", shows radio options "方案 A" / "方案 B", a visible free-text input "自定义内容" and one "提交" button; input tag "options".
+- teal branch labeled "form", shows labeled short input "客户名称", multiline input "需求说明", dropdown "产品类型", button "确认需求"; input tag "fields · submit_label".
+The three alternatives converge into ONE user avatar on far right with label "用户操作".
+Bottom row flows RIGHT TO LEFT, aligned below the user:
+4. Arrow DOWN from user to a small callback packet "card.action.trigger", then LEFT to a verification gateway with shield, lock and checkmark, labeled "中断 · 操作人 · 内容校验". A subtle red return arrow labeled "补填" points back ONLY to the single_select and form cards; this is validation failure, no successful resume on that branch.
+5. Green arrow LEFT to a small submitted-card icon with tick "展示结果", then small workflow play symbol "resume", then data sheet "answer".
+6. Dashed teal arrow LEFT from answer to a separate robot terminal "main_agent", arrow label "后台通知", final small task icon "继续原任务". This bottom notification must be distinct from the initial top Agent calling workflow. The workflow waits for user input, while the calling Agent can continue independently. Preserve this causality exactly. Do not claim instant delivery. No title banner. Avoid long prose, dense code blocks, arrow crossings, duplicate workflow boxes, invented components.

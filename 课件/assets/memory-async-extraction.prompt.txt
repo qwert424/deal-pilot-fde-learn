@@ -1,0 +1,37 @@
+生成方式：内置 imagegen。
+
+Use case: infographic-diagram
+Asset type: Chinese AI course illustration, landscape 16:9, high resolution. A companion to a white-background infographic with rounded pastel cards, navy connectors and text, blue and violet Agent robots, teal message bubbles, and soft subtle shadows.
+Primary request: Explain asynchronous extraction of hierarchical memory with three clear visual stages: synchronous raw-message archiving before launching a background task; deterministic per-user thread ID with Agent Server enqueue serialization; reset Memory Agent context from input_messages on EVERY run so conversation history does not accumulate.
+No overall title. White background. Clean flat illustrated icons, large readable Chinese text, ample whitespace. Only short labels and the exact code identifiers specified. Avoid paragraphs, tiny text, overlapping arrows.
+
+Layout: three horizontal bands connected top to bottom, with the middle band and bottom band the visual focus.
+
+TOP BAND, a compact left-to-right process:
+chat-bubble stack labeled “本轮消息” → database cylinder labeled “原始消息归档”, small label “同步等待” → a check-mark junction labeled “归档完成”.
+From that junction split into two clearly separate arrows:
+a short upper arrow to a small pill “返回主流程”;
+a lower arrow into a violet card with small clock/gear icon labeled “后台提取任务”, and tiny code label “asyncio.create_task”.
+Make absolutely clear that archiving completes BEFORE spawning the background task, and hierarchical extraction then runs in the background. Do not show synchronous blocking of the event loop, only waiting for archive completion.
+
+MIDDLE BAND, a large pale blue rounded container labeled “Agent Server”, containing two separate horizontal user lanes.
+Lane A: avatar labeled “用户 A” → deterministic ID mapping badge “固定 thread_id A” → queue “任务 3” then “任务 2” then “任务 1”. Only task 1 has a teal active indicator and label “执行中”; tasks 2 and 3 have gray clock indicators and label “等待”. Show the queue motion clearly toward the single running slot on the right. A small lock icon next to running slot means one run at a time within this thread.
+Lane B: a different-color avatar labeled “用户 B” → mapping badge “固定 thread_id B” → a separate teal active task “执行中”, showing that another user can execute independently.
+Above the mapping badges one compact exact statement “user_id → 确定性 thread_id”.
+Above the queue region a single compact label 'multitask_strategy="enqueue"'.
+Below the queues, two small labels with generous separation: “同用户串行” and “不同用户可并行”.
+Connect top background task card DOWN into this Agent Server container. Queue is per thread, not a global lock across all users. Same user's repeated tasks ALWAYS go to same fixed thread. Do not imply Python task creation itself serializes jobs.
+
+BOTTOM BAND, a wide violet-bordered rounded container labeled “Memory Agent · 每次运行”.
+Connect the active running slot from the middle band to this bottom container with a clear arrow.
+Inside, left-to-right:
+1. A small input tray labeled “input_messages” with teal chat bubbles, tiny sublabel “本批消息”.
+2. Center a visual reset gate labeled “启动时重置”.
+Above this gate show faded gray previous-run message bubbles labeled “旧 messages”, with a removal slash, indicating they are discarded from agent context.
+Below gate show exact compact code 'messages ← Overwrite(input_messages)'.
+The new teal bubbles pass through the gate into a fresh clean context panel labeled “本次 messages”. This panel contains ONLY teal new bubbles and NO old gray bubbles. Short sublabel “不累积历史上下文”.
+3. Arrow to a small robot icon labeled “提取记忆”, then arrow to a stack of three folder cards labeled “分层记忆”.
+Put a small circular refresh arrow near the container's “每次运行” label to show reset repeats for each queued run. This reset happens once at run start, not before every model call.
+Do NOT erase persistent hierarchical memory: only prior messages are cleared and replaced with current batch. The folders remain as persistent output, with a small label “增量更新”.
+
+Constraints: Show exactly the user's intended logic, no retries, no cron, no extra databases beyond the archive cylinder, no Redis or distributed locks, no token trimming, no summary generation, no deletion of stored memory. The same fixed thread is reused while its messages are replaced on each run. Use exact lowercase identifiers input_messages, messages, user_id, thread_id; write enqueue correctly. Avoid long prose and decorative headings. All arrows must have clear direction and avoid text.

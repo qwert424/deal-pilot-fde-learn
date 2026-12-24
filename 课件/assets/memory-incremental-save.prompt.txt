@@ -1,0 +1,53 @@
+生成方式：内置 imagegen。
+
+Use case: infographic-diagram
+Asset type: Chinese AI video course illustration, landscape 16:9, high resolution.
+Create a polished explanatory diagram of incremental memory saving using a message cursor. White background, navy typography and clear connectors, rounded pastel panels, teal new chat messages, blue-gray archived messages, purple state chips, amber cursor markers. Subtle shadows, large readable labels. No overall title, no paragraphs. Match earlier course infographics. Explain by a before/after message timeline and arrows, not by a text table.
+
+Exact semantics from code:
+- At end of Agent run, read state["messages"].
+- last_archived_message_id stores the SOURCE message.id of last successfully archived message, not the UUID of the archive record.
+- Locate that message in the current state list; take everything AFTER it. No cursor on first save means start=0.
+- Filter out SystemMessage and history_placeholder.
+- Enumerate pending messages starting at next_archive_sequence, default 0.
+- Synchronously archive just this batch, then launch background extraction with the SAME batch.
+- Prepare updated state cursor to the last batch message's SOURCE id and counter to last sequence+1; this progresses after successful archive. No need to wait for background extraction in the normal saving path.
+- Next round skips previously archived messages.
+Illustrate happy-path successive turns; do not claim filtering is based on timestamp, last human message, or turn-count guessing.
+
+COMPOSITION: Three clear horizontal bands connected top to bottom. Top about 40%, middle about 32%, bottom about 28%.
+
+TOP BAND: small label 'state["messages"]' and a thin timeline left to right.
+Left region blue-gray group “此前轮次 · 已归档”: four compact message cards m1, m2, m3, m4. Use tiny chat/document icons, not paragraph content.
+Right region teal group “本轮新增”: FOUR separate cards:
+'m5' with label “用户”
+'m6' with label “AI / 工具调用”
+'m7' with label “工具结果”
+'m8' with label “AI 回复”
+The whole current turn is saved, including tool interactions.
+At the boundary directly AFTER m4 place an amber vertical cursor line. Above it a purple state chip 'last_archived_message_id = m4' with a fine pointer TO m4. Under the line a short label “从下一条开始”.
+Under m5–m8 a spanning bracket labeled 'messages[start:]', with small 'start = 游标位置 + 1'.
+A tiny first-use badge near the left margin: “首次保存：start = 0”.
+Do not draw any old-message arrow into the saving batch.
+
+MIDDLE BAND: from new-message bracket downward into funnel labeled “过滤”, with two small excluded chips beside funnel, gray struck-through: 'SystemMessage', 'history_placeholder'.
+Funnel → compact new-batch panel containing ONLY m5 m6 m7 m8. Above this batch a purple chip 'next_archive_sequence = 4'. Under the cards put aligned small sequence values '4', '5', '6', '7', with a short label 'sequence'.
+Batch → database cylinder labeled “同步归档”.
+At archive success checkmark, branch clearly into TWO:
+1. a small violet robot + clock card labeled “后台提取”, with little four-card batch icon and short label “同一批消息”.
+2. a state update card, positioned toward bottom-right, labeled “归档成功后推进”, with EXACT TWO lines:
+'last_archived_message_id = m8'
+'next_archive_sequence = 8'
+The background branch must NOT feed the state update card. The state update derives from archive success, not extraction completion.
+Beside the cursor update a tiny necessary note “游标使用源 message.id”.
+If needed simplify icons to keep labels readable.
+
+BOTTOM BAND: a second timeline, small label “下一轮”.
+A large faded blue-gray group labeled “m1 … m8 · 已归档”, represented by stacked gray bubbles.
+At its right boundary amber cursor labeled 'm8'.
+To its right two teal cards 'm9' and 'm10', with short spanning label “仅保存新增消息” and small sequence labels '8' and '9'.
+A curved arrow from the state update card points TO this new cursor m8, showing it is reused on next save. Avoid connector crossings.
+Under old group a small skip icon and label “跳过历史”; do not depict deletion, since old messages remain in the context until separate trimming.
+A very small note near middle state-update area “归档失败：游标不推进” is allowed, no retry workflow.
+
+Constraints: exact identifiers last_archived_message_id, next_archive_sequence, messages[start:], message.id. m1–m4 archived, m5–m8 current, next round m9–m10. Initial next sequence4, saved sequences4–7, updated next sequence8; next batch sequences8–9. Preserve arithmetic and arrows. No context trimming, no summary, no full-history re-extraction, no giant robot, no title, no long prose, no extra field-mapping table. Persistent hierarchical memory is updated from current batch, no deletion of prior memory. Enough whitespace, no overlap, precise Chinese.

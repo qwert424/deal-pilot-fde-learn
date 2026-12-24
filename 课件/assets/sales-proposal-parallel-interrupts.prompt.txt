@@ -1,0 +1,27 @@
+Use case: infographic-diagram.
+Create a high-resolution 16:9 landscape Simplified Chinese educational diagram explaining dynamic parallel interrupts, merging questions by recipient, and deduplicating sent cards. Use the same visual language as a clean software course illustration: white background, rounded blue panels, amber forms/pause symbols, teal state storage and green replies, friendly small person and document icons, dark large readable Chinese type, clean noncrossing arrows and generous whitespace. NO overall title, subtitle, paragraphs, watermark or decorative banner. Let shapes and connectors explain the system.
+
+Important semantics:
+- Question merging happens BEFORE fan-out, by actual recipient OpenID, including different roles belonging to the same person.
+- Dynamic fan-out creates one independent ask_information branch and interrupt per actual recipient. People need not answer in order. This does NOT mean HTTP card sends are concurrent.
+- Sending dedup uses thread_id + interrupt_id, NOT just OpenID. Save card_id only AFTER successful card/form creation. An already sent but unanswered interrupt is skipped when returned again after another person's reply.
+- All answers must be collected before the info Agent runs again.
+- Do not depict static hardcoded two-role nodes, an approval chain, transaction/exactly-once guarantee, or a distributed lock.
+
+Layout: upper two-thirds is one large left-to-right pipeline with four distinct regions.
+REGION 1 on left, short label “按接收人合并”. Show three tiny question slips: two blue ones with the SAME person icon and one amber one with another person icon. Use converging arrows to merge the two blue slips into ONE blue multi-field form; amber slip into ONE amber form. Under these two grouped forms use a small exact tag “OpenID”. Visually communicate several questions to same person become one form, not deleting question content.
+REGION 2 beside it, label “动态扇出”. From grouped forms enter a single fork junction, splitting into two equal independent branch boxes vertically stacked, labelled “接收人 1” and “接收人 2”; a subtle ellipsis underneath denotes extensible recipient count. Each branch includes a pause icon and small distinct interrupt badge “I₁” or “I₂”. Add one concise code-style pill “Send” at the fork. Neither branch goes through the other.
+REGION 3 central-right, a slender shared panel labelled “发卡去重”. The two branch paths enter this panel at separate heights and remain separately routed out.
+REGION 4 far right, two neatly aligned form-card icons with person icons, labelled “表单 1” and “表单 2”, reached separately from the dedup panel. Both are present simultaneously. Show a small green answer check badge on form 1 and a small amber waiting clock on form 2, labelled respectively “已答复” and “待答复”.
+
+Lower area:
+On the LEFT/CENTER lower area draw a zoom-in inset visually connected with a thin dashed magnification line to the “发卡去重” panel. This inset shows actual dedup algorithm with minimal text:
+A small store/database icon labelled “发卡记录”, above or beside it exact key text “thread_id + interrupt_id”.
+A short decision diamond labelled “有记录？”:
+  “有” arrow -> small gray end pill “跳过发送”.
+  “无” arrow -> small form icon labelled “发送卡片” -> small store/write icon labelled “保存 card_id”.
+These are two alternative routes, no connection from skip to send. Do not connect record-save before send. Avoid a circular arrow implying a transaction.
+Below the waiting form 2 on the RIGHT, a small duplicate outline of its interrupt badge I₂ with a curved dashed arrow back to the dedup panel, label only “部分恢复”. This conveys returned pending interrupts don't require another card. Do not show a second delivered form 2.
+Under the two real forms, their reply arrows converge at a small barrier/junction labelled “收齐答复”, with a single outgoing arrow to a robot icon labelled “信息补全”. The gray/dashed path from waiting form 2 indicates the barrier cannot pass yet; the first reply path may be green. Use a small label “任意顺序” near the converging reply paths. No direct arrow from one answered form to the info Agent.
+
+Text is restricted to these concise labels and identifiers. Do not add technical paragraphs, filenames, static sales-role names, approval nodes, Agent A/B, absolute delivery guarantees or extra infrastructure. The diagram should clearly distinguish OpenID-based question grouping from interrupt-based card delivery deduplication. Carefully reserve space so labels don't overlap arrows; card and pause icons carry most of the meaning.

@@ -1,0 +1,17 @@
+Use case: infographic-diagram.
+Create one high-resolution landscape 16:9 Chinese educational workflow illustration for a sales proposal workflow. White background, clean flat vector-like design, charcoal typography, fine rounded connectors, generous spacing, muted blue for AI information work, amber for human questions and feedback, teal green for successful delivery. No overall title, no subtitle, no legend, no watermark, no paragraphs. Let nested containers, icons, arrow direction and position explain the flow. Chinese text must be sharp and exact. No Agent A or Agent B abbreviations.
+
+Composition: a spacious main horizontal flow across the upper-middle area, a human feedback loop underneath the information node, and one clearly separate long curved return arrow above the main row.
+Left to right main row:
+small incoming document icon labelled “客户线索” →
+large blue rounded business-node container labelled “信息补全”, containing a robot icon, a small knowledge-book icon and short labels “报价信息 Agent” and “保留上下文”; a small structured-document icon at its exit suggests the structured proposal result →
+a small decision diamond labelled “有缺口？”.
+The diamond's rightward outgoing arrow labelled “无” goes to a large blue/teal rounded business-node container labelled “生成 PDF”, containing a robot and PDF-page icon, with the concise label “产物生成 Agent”.
+From the generation container, a rightward arrow labelled “成功” leads to a smaller green rounded node labelled “完成通知”, containing an event-envelope icon.
+From completion notification an arrow leads to “主 Agent”, which forks into two equal small recipients with people icons and PDF icons labelled “销售主管” and “销售负责人”. Arrange recipients as two tidy stacked rows at the far right. This is file delivery, NOT approval. No review/approval/check gate at the end.
+
+Below the decision diamond and information node, create a large lightly amber tinted rounded container labelled “并行询问”. The diamond's downward arrow labelled “有” enters this container. Inside it show one fork into two separate form-plus-person mini cards labelled “销售负责人” and “销售主管”, side by side, plus a subtle small ellipsis indicating dynamic expansion rather than rigid fixed branching. Show each card with a small pause symbol to signify an independent interrupt. Their answer arrows converge into a single junction labelled “收齐答复”. A single clean curved feedback arrow returns from that junction to the INPUT side of “信息补全”, arrowhead pointing into information collection. The human branch must not lead directly to PDF generation. Do not show one person's question waiting for the other; both branch paths are parallel.
+
+A separate amber curved arrow starts at the TOP of “生成 PDF”, travels above the row to the TOP of “信息补全”, and points INTO information collection. Its only label is “发现缺口”. Make this arrow direction unmistakable: failed/partial generation returns to information collection. It must not terminate at completion notification or recipients.
+
+Visual hierarchy: information collection, parallel questioning, PDF generation, completion notification are four readable business stages; conditional diamond is a routing helper. Show the memory cylinder icon subtly nested inside information collection near “保留上下文”. Keep all connectors clean and nonoverlapping, especially the two distinct return loops. Use large readable labels and minimal text. Avoid code, implementation filenames, OpenID configuration, infrastructure panels, invented business steps, approval, decorative stock illustrations and excessive arrows.

@@ -1,0 +1,13 @@
+Use case: infographic-diagram
+Asset type: Chinese AI courseware illustration, landscape 16:9, crisp high-resolution text and diagram.
+Primary request: Draw one retrieval Agent choosing tools to interact with five different information backends. Emphasize Text to SQL as the Agent's translation technique for the relational database branch, NOT a separate backend or tool.
+Style: refined flat educational diagram, white background, clean dark charcoal Chinese sans-serif typography, restrained blue/teal/violet accents, database branch warm orange, simple meaningful icons, generous whitespace. No image title, no paragraphs, no decorative filler, no watermark.
+Composition: left-to-right architecture. Far left a small person/chat icon labeled “用户问题”, bidirectional connection to a larger central-left rounded rectangle labeled “检索 Agent”, with a small secondary line “选择工具 · 整理结果”. From the right edge of this Agent, route five clearly separated branches to five horizontally aligned rows stacked vertically. Each row has a compact TOOL card in the middle and a matching BACKEND card on the right, with bidirectional arrows conveying requests and returned data. No arrows connecting separate backend rows. Small column labels above these two columns: “工具” and “数据后端”. These are column labels, not a title.
+Exactly these five rows, top to bottom:
+1. Tool “业务 API 调用” with a plug icon ↔ backend “服务接口” with a server icon.
+2. Tool “向量 / 混合检索” with a search icon ↔ backend “向量库” with a point-cloud/database icon.
+3. Tool “SPARQL 查询” with linked-node query icon ↔ backend “本体 / 知识图谱” with a graph icon.
+4. Tool “目录浏览 · 搜索 · 读取” with a folder and magnifier icon ↔ backend “LLM Wiki” with a stack of linked markdown pages icon.
+5. Tool “表结构读取 · SQL 执行” with a table/query icon ↔ backend “关系型数据库” with a database-cylinder icon.
+For row 5 ONLY: place a concise orange badge “Text to SQL” on the branch BETWEEN the Agent and the tool card. Immediately below this badge, small text “自然语言 → SQL”. This badge indicates what the Agent does before executing the SQL. Make the row 5 line and cards orange-accented, visually highlighting this lesson's focus while all five routes remain readable. Other rows have understated distinct accent colors.
+Text constraints: Render all provided labels accurately and legibly; do not add extra explanatory sentences, performance claims, product names, sample questions, SQL code, numbering, or footer. Use enough width to prevent Chinese label collisions. The visual must clearly show one Agent, five tool choices, five backends, with clean one-to-one tool/backend mappings.

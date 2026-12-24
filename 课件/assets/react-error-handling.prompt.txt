@@ -1,0 +1,28 @@
+Use case: infographic-diagram
+Asset type: Chinese AI courseware illustration, one wide landscape image, high resolution, approximately 16:10.
+Create a polished, clear ReAct agent loop diagram explaining where errors occur and how each is handled. White background, crisp flat vector-like icons and rounded nodes, generous spacing, readable Simplified Chinese typography. No overall title, no paragraphs, no decorative text or watermark.
+
+Composition:
+Main loop occupies the central upper two thirds. A pale blue rounded enclosing panel contains:
+At far left "用户输入" with chat bubble icon → "上下文准备" with stacked documents icon → central "模型推理" with chip/brain icon. Below its label use small English "Reason".
+From 模型推理 draw a thick blue arrow right to "工具执行", small English "Act", wrench icon.
+From 工具执行 draw ONE uninterrupted thick blue return arrow down, left, then up into 模型推理. Label the horizontal return edge "观察：工具调用结果". Observation is an edge label only: no separate observation node, icon, or warning badge. This MUST form a clearly directed closed 模型推理 → 工具执行 → 模型推理 loop.
+From 模型推理 draw a separate blue branch upward/right to "最终回复" with message check icon; the branch has a tiny label "完成". Final reply is a terminal output outside the loop. Do NOT put 最终回复 after 工具执行 or suggest tools must always run.
+In the empty space inside the loop place only the small conceptual label "ReAct Loop".
+
+Error handling:
+Place small orange warning badges on 上下文准备, 模型推理, 工具执行 and 最终回复.
+Above 模型推理, outside the loop panel, an orange tinted small card with gateway icon, exact text "模型网关" and below it "重试 · 熔断 · 降级". Connect the model warning badge to this card using an orange dashed line.
+Above 工具执行, a distinct orange tinted small card with retry arrow/wrench icon, exact text "应用层" and below it "工具重试" and tiny "ToolRetryMiddleware". Connect the tool warning badge to this card with an orange dashed line. Keep these two cards clear of the final reply node and its branch.
+To the right, outside the main loop panel, a slim monitoring area with monitoring chart icon and exact labels "日志 / 追踪 / 指标", then two short lines "Langfuse" and "Prometheus", followed by a downward arrow to a bell + administrator icon and exact label "管理员告警". An orange dashed collector line from all warning points along the outer edge of the loop panel leads to this monitoring area, with only one small label "各环节错误". This depicts monitoring spanning every step, including preparation, model inference, tool execution, and final delivery, without drawing crossing lines through the loop.
+
+Global fallback:
+Beneath the entire loop panel, one wide pale green safety-net container with shield icon and small label "统一兜底". A clear orange downward arrow from the bottom boundary of the main process to this container is labelled "未恢复的错误".
+Inside this container, FOUR equal horizontal items with simple distinct icons, minimal exact labels:
+1. partial document icon: "局部降级"
+2. stop loading/message icon: "失败收尾"
+3. checkpoint save/resume arrow icon: "保存进度 · 支持恢复"
+4. separated task cards icon: "故障隔离"
+These four items are parallel strategies, not sequential steps: do NOT connect them with arrows.
+
+Visual hierarchy: blue solid arrows = normal execution, orange dashed branches = errors, green panel = final safety net. Prioritize loop topology and line clarity over decoration. Only the specified labels, no explanatory sentences, no numbered steps. Keep all text sharp and correctly spelled; avoid overlapping arrows and nodes.
